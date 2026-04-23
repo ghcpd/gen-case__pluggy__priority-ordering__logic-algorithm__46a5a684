@@ -502,6 +502,13 @@ class HookCaller:
         Ordering within the chain considers trylast/tryfirst flags and
         numeric priority (higher priority executes earlier).
         """
+        def ordering_group(method: HookImpl) -> int:
+            if method.trylast:
+                return 0
+            if method.tryfirst:
+                return 2
+            return 1
+
         for i, method in enumerate(self._hookimpls):
             if method.hookwrapper or method.wrapper:
                 splitpoint = i
@@ -513,20 +520,24 @@ class HookCaller:
         else:
             start, end = 0, splitpoint
 
-        if hookimpl.trylast:
-            self._hookimpls.insert(start, hookimpl)
-        elif hookimpl.tryfirst:
-            self._hookimpls.insert(end, hookimpl)
+        group = ordering_group(hookimpl)
+        for i in range(start, end):
+            current = self._hookimpls[i]
+            current_group = ordering_group(current)
+            if current_group > group:
+                self._hookimpls.insert(i, hookimpl)
+                break
+            if current_group < group:
+                continue
+            if group == 0:
+                if current.priority >= hookimpl.priority:
+                    self._hookimpls.insert(i, hookimpl)
+                    break
+            elif current.priority > hookimpl.priority:
+                self._hookimpls.insert(i, hookimpl)
+                break
         else:
-            # Find insertion point: skip past tryfirst methods and methods
-            # with higher priority to maintain ordering.
-            i = end - 1
-            while i >= start and (
-                self._hookimpls[i].tryfirst
-                and self._hookimpls[i].priority > hookimpl.priority
-            ):
-                i -= 1
-            self._hookimpls.insert(i + 1, hookimpl)
+            self._hookimpls.insert(end, hookimpl)
 
     def __repr__(self) -> str:
         return f"<HookCaller {self.name!r}>"
