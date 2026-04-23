@@ -523,7 +523,7 @@ class HookCaller:
             i = end - 1
             while i >= start and (
                 self._hookimpls[i].tryfirst
-                and self._hookimpls[i].priority > hookimpl.priority
+                or self._hookimpls[i].priority > hookimpl.priority
             ):
                 i -= 1
             self._hookimpls.insert(i + 1, hookimpl)
