@@ -1,0 +1,396 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `488dde70-92c9-42d8-a53e-67d3e19d254a`  
+> - **Started:** 4/23/2026, 1:56:28 AM  
+> - **Duration:** 50s  
+> - **Exported:** 4/23/2026, 1:57:18 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_2028c5f8.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_2028c5f8.txt.**
+
+/tmp/prompt_2028c5f8.txt
+
+<details>
+<summary>60 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pytest-dev/pluggy
+7. - Local repo: /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo  (read & edit files here)
+8. - Docker container: bugbash-7ecf085a  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. # Plugins with tryfirst=True no longer run before other plugins after upgrading
+12. 
+13. Hi, I just upgraded to the latest version and my plugin execution order is completely broken.
+14. 
+15. I have a pytest project with several custom plugins. Some of them are marked to run first (using the tryfirst option on the hook decorator). Up until this upgrade everything worked perfectly — those early-running plugins would always execute before the regular ones.
+16. 
+17. Now after the upgrade, the ordering seems to be ignored. My "run first" plugins are executing AFTER the regular plugins instead of before them. This is causing all sorts of cascading failures in my test suite because certain setup hooks that need to run first are now running too late.
+18. 
+19. For example, I have a plugin that configures the test environment and needs to run before any other plugins touch the config. Previously this always worked. Now the other plugins run first and my configuration plugin runs after them, so everything is in a bad state.
+20. 
+21. The weird thing is that plugins marked to run last still seem to run last. It's specifically the "run first" ones that are broken.
+22. 
+23. I haven't changed any of my plugin code — just upgraded the pluggy version. I've tried reinstalling from scratch in case it was some caching issue, but the problem persists.
+24. 
+25. My environment:
+26. - Python 3.12
+27. - Ubuntu 22.04
+28. - Fresh virtualenv
+29. 
+30. Maybe something about how the execution order is calculated changed? Or could this be related to some new sorting behavior? I noticed the changelog mentions some new features around ordering, wondering if that accidentally broke the existing behavior.
+31. 
+32. This is a pretty serious regression since it breaks any project that relies on plugin execution ordering.
+33. 
+34. ## Setup (if needed)
+35. ```bash
+36. docker exec bugbash-7ecf085a bash -c "cd /repo && pip install -e ."
+37. ```
+38. 
+39. ## Testing
+40. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo are immediately visible
+41. in the container. No sync step is needed.
+42. ```bash
+43. docker exec bugbash-7ecf085a bash -c "cd /repo && python3 -m pytest testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst testing/test_hookcaller.py::test_adding_wrappers_complex testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst testing/test_hookcaller.py::test_call_extra_hook_order testing/test_pluginmanager.py::test_register_while_calling[False] testing/test_pluginmanager.py::test_register_while_calling[True] -xvs"
+44. ```
+45. 
+46. ## Workflow
+47. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo.
+48.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+49. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+50. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo.
+51. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+52.    docker exec bugbash-7ecf085a bash -c "cd /repo && python3 -m pytest testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst testing/test_hookcaller.py::test_adding_wrappers_complex testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst testing/test_hookcaller.py::test_call_extra_hook_order testing/test_pluginmanager.py::test_register_while_calling[False] testing/test_pluginmanager.py::test_register_while_calling[True] -xvs"
+53. 5. **Iterate** until all tests pass.
+54. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo && git diff` to output the final patch.
+55. 
+56. IMPORTANT:
+57. - Only modify files necessary to fix the bug.
+58. - Do NOT refactor or change unrelated code.
+59. - Ensure ALL existing tests still pass.
+60.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy.**
+
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy
+
+<details>
+<summary>8 lines</summary>
+
+```
+__init__.py
+_callers.py
+_hooks.py
+_manager.py
+_result.py
+_tracing.py
+_warnings.py
+py.typed
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py.**
+
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py
+
+```
+File too large to read at once (27.3 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_manager.py.**
+
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_manager.py
+
+```
+File too large to read at once (20.7 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### 💬 Copilot
+
+Let me search for the ordering/priority logic:
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py**
+
+"tryfirst|trylast|_nonwrappers|_wrappers|hookimpl.*order|def _add_hookimpl_to_arg_multidict|priority" (/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py)
+
+<details>
+<summary>48 matches</summary>
+
+```
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:69:    tryfirst: bool
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:72:    trylast: bool
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:79:    #: Numeric priority for ordering within the same tryfirst/trylast group.
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:83:    priority: int
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:193:        tryfirst: bool = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:194:        trylast: bool = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:198:        priority: int = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:207:        tryfirst: bool = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:208:        trylast: bool = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:212:        priority: int = ...,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:220:        tryfirst: bool = False,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:221:        trylast: bool = False,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:225:        priority: int = 0,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:238:        :param tryfirst:
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:243:        :param trylast:
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:280:        :param priority:
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:281:            Numeric priority for ordering within the same tryfirst/trylast
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:295:                "tryfirst": tryfirst,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:296:                "trylast": trylast,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:299:                "priority": priority,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:311:    opts.setdefault("tryfirst", False)
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:312:    opts.setdefault("trylast", False)
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:318:    opts.setdefault("priority", 0)
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:437:        # 1. trylast nonwrappers
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:439:        # 3. tryfirst nonwrappers
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:440:        # 4. trylast wrappers
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:442:        # 6. tryfirst wrappers
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:502:        Ordering within the chain considers trylast/tryfirst flags and
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:503:        numeric priority (higher priority executes earlier).
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:516:        if hookimpl.trylast:
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:518:        elif hookimpl.tryfirst:
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:521:            # Find insertion point: skip past tryfirst methods and methods
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:522:            # with higher priority to maintain ordering.
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:525:                self._hookimpls[i].tryfirst
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:526:                and self._hookimpls[i].priority > hookimpl.priority
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:614:            "trylast": False,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:615:            "tryfirst": False,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:618:            "priority": 0,
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:623:            # Find last non-tryfirst nonwrapper method.
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:628:                # Skip tryfirst nonwrappers.
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:629:                or hookimpls[i].tryfirst
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:719:        "tryfirst",
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:720:        "trylast",
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:722:        "priority",
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:756:        self.tryfirst: Final = hook_impl_opts["tryfirst"]
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:759:        self.trylast: Final = hook_impl_opts["trylast"]
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:762:        #: Numeric priority for ordering. Higher values execute earlier.
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py:763:        self.priority: Final[int] = hook_impl_opts.get("priority", 0) or 0
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py.**
+
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py (lines 505-540)
+
+<details>
+<summary>36 lines</summary>
+
+```
+505.         for i, method in enumerate(self._hookimpls):
+506.             if method.hookwrapper or method.wrapper:
+507.                 splitpoint = i
+508.                 break
+509.         else:
+510.             splitpoint = len(self._hookimpls)
+511.         if hookimpl.hookwrapper or hookimpl.wrapper:
+512.             start, end = splitpoint, len(self._hookimpls)
+513.         else:
+514.             start, end = 0, splitpoint
+515. 
+516.         if hookimpl.trylast:
+517.             self._hookimpls.insert(start, hookimpl)
+518.         elif hookimpl.tryfirst:
+519.             self._hookimpls.insert(end, hookimpl)
+520.         else:
+521.             # Find insertion point: skip past tryfirst methods and methods
+522.             # with higher priority to maintain ordering.
+523.             i = end - 1
+524.             while i >= start and (
+525.                 self._hookimpls[i].tryfirst
+526.                 and self._hookimpls[i].priority > hookimpl.priority
+527.             ):
+528.                 i -= 1
+529.             self._hookimpls.insert(i + 1, hookimpl)
+530. 
+531.     def __repr__(self) -> str:
+532.         return f"<HookCaller {self.name!r}>"
+533. 
+534.     def _verify_all_args_are_provided(self, kwargs: Mapping[str, object]) -> None:
+535.         # This is written to avoid expensive operations when not needed.
+536.         if self.spec:
+537.             for argname in self.spec.argnames:
+538.                 if argname not in kwargs:
+539.                     notincall = ", ".join(
+540.                         repr(argname)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### 💬 Copilot
+
+Found the bug. Line 526 uses `and` instead of `or` in the insertion logic for non-tryfirst/non-trylast hookimpls. This means regular plugins get inserted after `tryfirst` plugins instead of before them.
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py.**
+
+/tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py
+
+```
+File /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo/src/pluggy/_hooks.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run specified tests**
+
+$ docker exec bugbash-7ecf085a bash -c "cd /repo && python3 -m pytest testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst testing/test_hookcaller.py::test_adding_wrappers_complex testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst testing/test_hookcaller.py::test_call_extra_hook_order testing/test_pluginmanager.py::test_register_while_calling[False] testing/test_pluginmanager.py::test_register_while_calling[True] -xvs"
+
+<details>
+<summary>16 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb -- /usr/local/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+plugins: benchmark-5.2.3
+collecting ... collected 6 items
+
+testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst PASSED
+testing/test_hookcaller.py::test_adding_wrappers_complex PASSED
+testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst PASSED
+testing/test_hookcaller.py::test_call_extra_hook_order PASSED
+testing/test_pluginmanager.py::test_register_while_calling[False] PASSED
+testing/test_pluginmanager.py::test_register_while_calling[True] PASSED
+
+============================== 6 passed in 0.13s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+All 6 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Show final diff**
+
+$ cd /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo && git diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/src/pluggy/_hooks.py b/src/pluggy/_hooks.py
+index ad5ad2c..b293226 100644
+--- a/src/pluggy/_hooks.py
++++ b/src/pluggy/_hooks.py
+@@ -523,7 +523,7 @@ class HookCaller:
+             i = end - 1
+             while i >= start and (
+                 self._hookimpls[i].tryfirst
+-                and self._hookimpls[i].priority > hookimpl.priority
++                or self._hookimpls[i].priority > hookimpl.priority
+             ):
+                 i -= 1
+             self._hookimpls.insert(i + 1, hookimpl)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### 💬 Copilot
+
+**Fix:** Changed `and` to `or` on line 526 of `_hooks.py`.
+
+**Root cause:** When inserting a regular (non-tryfirst/non-trylast) hookimpl, the code should skip past all `tryfirst` methods **or** methods with higher priority. The `and` condition meant it only skipped methods that were *both* `tryfirst` *and* had higher priority — so regular hookimpls were inserted after `tryfirst` ones instead of before them, breaking execution order.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

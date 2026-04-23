@@ -1,0 +1,59 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pytest-dev/pluggy
+- Local repo: /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo  (read & edit files here)
+- Docker container: bugbash-7ecf085a  (test here, repo mounted at /repo)
+
+## Problem Statement
+# Plugins with tryfirst=True no longer run before other plugins after upgrading
+
+Hi, I just upgraded to the latest version and my plugin execution order is completely broken.
+
+I have a pytest project with several custom plugins. Some of them are marked to run first (using the tryfirst option on the hook decorator). Up until this upgrade everything worked perfectly — those early-running plugins would always execute before the regular ones.
+
+Now after the upgrade, the ordering seems to be ignored. My "run first" plugins are executing AFTER the regular plugins instead of before them. This is causing all sorts of cascading failures in my test suite because certain setup hooks that need to run first are now running too late.
+
+For example, I have a plugin that configures the test environment and needs to run before any other plugins touch the config. Previously this always worked. Now the other plugins run first and my configuration plugin runs after them, so everything is in a bad state.
+
+The weird thing is that plugins marked to run last still seem to run last. It's specifically the "run first" ones that are broken.
+
+I haven't changed any of my plugin code — just upgraded the pluggy version. I've tried reinstalling from scratch in case it was some caching issue, but the problem persists.
+
+My environment:
+- Python 3.12
+- Ubuntu 22.04
+- Fresh virtualenv
+
+Maybe something about how the execution order is calculated changed? Or could this be related to some new sorting behavior? I noticed the changelog mentions some new features around ordering, wondering if that accidentally broke the existing behavior.
+
+This is a pretty serious regression since it breaks any project that relies on plugin execution ordering.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-7ecf085a bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-7ecf085a bash -c "cd /repo && python3 -m pytest testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst testing/test_hookcaller.py::test_adding_wrappers_complex testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst testing/test_hookcaller.py::test_call_extra_hook_order testing/test_pluginmanager.py::test_register_while_calling[False] testing/test_pluginmanager.py::test_register_while_calling[True] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-7ecf085a bash -c "cd /repo && python3 -m pytest testing/test_hookcaller.py::test_adding_nonwrappers_tryfirst testing/test_hookcaller.py::test_adding_wrappers_complex testing/test_hookcaller.py::test_adding_wrappers_ordering_tryfirst testing/test_hookcaller.py::test_call_extra_hook_order testing/test_pluginmanager.py::test_register_while_calling[False] testing/test_pluginmanager.py::test_register_while_calling[True] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pluggy__priority-ordering__logic-algorithm__46a5a684_claude-opus-4.6_mbh_81x3/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
